@@ -1,0 +1,65 @@
+Telugu:
+
+for newspaper dataset{from 2018 to 2024}  file: 'combined_newspapers.txt'
+ 
+
+
+
+
+ character_count.py :    average character length=  7.169394819853143
+
+ entropy_redundancy_fractioned_merge.py: 
+ Fraction	N_total	 ngram	Entropy	 Redundancy
+   0.1	   85921452	  1-gram	14.8834	 0.3109
+
+
+
+
+
+
+
+
+ sentence_similar.py:
+
+(env) PS D:\IIT_Kanpur\bangla_codes\codes_one> python sentence_similar.py combined_newspapers.txt --fractions 0 --sentence-counts 50000 
+Reading corpus from combined_newspapers.txt...
+Total sentences in corpus: 8073383
+
+Processing 50000 sentences...
+Saved 3961318 similar sentence pairs to similar_sentences_count_50000.csv
+Found 3961318 similar pairs in 70.63 seconds
+
+===== SUMMARY =====
+Max word difference: 3
+
+count_50000:
+  Sentences processed: 50000
+  Similar pairs found: 3961318
+  Processing time: 70.63 seconds
+
+
+  Processing Proportions:  17%|████████████████▋                                                                                   | 1/6 [16:59<1:24:59, 1019.82s/it] 
+  → Runs for 60%:   0%|                                                                                                                     | 0/10 [00:00<?, ?it/s] 
+  → Runs for 60%:  30%|████████████████████████████████▍                                                                           | 3/10 [06:24<15:41, 134.53s/it] 
+  → Runs for 60%:  40%|███████████████████████████████████████████▏                                                                | 4/10 [07:59<11:51,
+  → Runs for 60%:  50%|██████████████████████████████████████████████████████                                                      | 5/10 [09:36<09:14,
+  → Runs for 60%:  60%|████████████████████████████████████████████████████████████████▊                                           | 6/10 [11:01<06:48,
+
+
+Processing Proportions:  17%|████████████████▋                                                                                   | 1/6 [16:59<1:24:59, 1019.82s/it] 
+  → Runs for 60%:   0%|                                                                                                                     | 0/10 [00:00<?, ?it/s] 
+  → Runs for 60%:  30%|████████████████████████████████▍                                                                           | 3/10 [06:24<15:41, 134.53s/it] 
+  → Runs for 60%:  40%|███████████████████████████████████████████▏                                                                | 4/10 [07:59<11:51,
+  → Runs for 60%:  50%|██████████████████████████████████████████████████████                                                      | 5/10 [09:36<09:14,
+  → Runs for 60%:  60%|████████████████████████████████████████████████████████████████▊                                           | 6/10 [11:01<06:48,
+Processing Proportions:  67%|██████████████████████████████████████████████████████████████████▋                                 | 4/6 [1:23:06<44:12, 1326.36s/it] 
+  → Runs for 90%:  90%|█████████████████████████████████████████████████████████████████████████████████████████████████▏          | 9/10 [50:35<03:43, 223.24s/it] 
+
+
+
+
+
+
+
+
+

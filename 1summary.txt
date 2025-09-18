@@ -1,0 +1,182 @@
+Entropic Analysis of Garhwali Text:
+https://www.researchgate.net/publication/345245596_Entropic_Analysis_of_Garhwali_Text
+
+Statistical Analysis of Multilingual Text Corpus and Development of Language Models??:
+https://aclanthology.org/L14-1153/?utm_source=chatgpt.com
+
+Linguistic Resources for Bhojpuri, Magahi and Maithili: Statistics about them,
+their Similarity Estimates, and Baselines for Three Applications
+(17 Aug 2021) https://arxiv.org/pdf/2004.13945
+
+Zipf's Law for Indian Languages:
+https://www.researchgate.net/publication/220469394_Zipf%27s_Law_for_Indian_Languages
+
+Predictive Entropy of Hindi and Tamil:
+https://www.researchgate.net/publication/279168146_Predictive_Entropy_of_Hindi_and_Tamil
+
+
+
+
+
+******The real challenge (and the reason it isn’t as easy as it looks) is not the coding—it’s the interpretation, comparison, and framing:
+Why does Tamil have higher entropy than Hindi? Is it script-related, morphological, or corpus-genre-related?
+Do differences hold across genres (literature vs newspapers vs social)? Or are they artifacts of dataset selection?
+How do your results relate to linguistic universals (e.g., Zipf’s law, Menzerath’s law, trade-off hypotheses)?
+
+***** don't just calculate the statistics, it will dump of some other statistics without any use{ don't at all do that}
+have conclusion , useful proofs, have reasons for the statistics, have the visualization of having differences, what's the impact of
+having the differences, have the note of every statistics and always try to have some conclusions
+
+***** Novel dataset and breadth: A multi-language, multi-genre, multi-metric comparison across Indian languages is novel and valuable. 
+It bolsters linguistic typology and computational modeling.
+Interpretive depth: If you frame your findings—e.g., “Dravidian languages show higher entropy and perplexity due to agglutination, 
+which suggests a morphology–syntax information trade-off”—you move from number crunching to theory contribution.
+NLP relevance: Your findings inform language modeling: high perplexity languages need more data, different smoothing, 
+or morphology-aware systems.
+
+
+
+
+
+
+
+FILES:
+1.character_count.py:
+       The script then calls the    avg_character_length()    function for each of these files and prints the
+        returned average character length, clearly labeling the output for each corpus. This allows for a 
+        direct comparison of the average word length between literary, journalistic, and combined texts. 
+
+        
+
+2. ttr_chunks.py:
+        The Type-Token Ratio (TTR) is a metric used to assess the lexical diversity
+         or vocabulary richness of a text. It is calculated by dividing the number of unique words (types)
+          by the total number of words (tokens) in the text. 
+                
+                TTR = (Number of types{unique_words}) / (Number of tokens)
+                A higher TTR generally indicates a more diverse vocabulary and richer language use,
+                 according to research papers. 
+
+                 In this file we will be
+                 calculating the ttr ratio for different chunk size and different types of dataset like 
+                 ["Literature", "Newspaper", "Social", "Social_deduplicated"] and ploting them.
+              
+
+3. yules_lit.py:
+
+
+Yule’s K is a statistical measure of lexical diversity in a text.
+It was introduced by George Udny Yule in 1944. In essence:
+If K is low, the text has lots of varied words (high lexical richness).
+If K is high, the text repeats the same words a lot (low lexical richness).
+
+It’s calculated using word frequency distributions, and it’s often used in authorship attribution, 
+stylistics, and detecting text complexity.
+
+      Formula :  K = 1e4 * (sum_i2_Vi - N) / (N * N)
+
+
+
+4.character_grouping.py:
+
+Core ideas inside the code
+
+Entropy: a measure of unpredictability in the corpus.
+High entropy → many words are used fairly evenly (text is rich, less predictable).
+Low entropy → some words dominate (text is repetitive).
+Computed for unigrams, bigrams, trigrams separately.
+
+Redundancy: how much structure/predictability the text has compared to the maximum possible randomness.
+Formula: 1 – (actual entropy / max possible entropy)
+High redundancy means the language is more patterned (lots of predictable sequences).
+
+Character & cluster stats: averages like clusters per word, chars per cluster, consonant/vowel ratio, conjunct depth (important in Bangla script where consonants can join).
+Follower analysis: for each word, find the most frequent next word — a way to see common collocations and bigram dominance.
+
+The three CSVs it produces
+
+*_char_stats.csv
+Contains overall language/orthography stats such as:
+Clusters per word
+Characters per cluster
+Consonant-to-vowel ratio
+Average conjunct depth
+Total words counted
+
+*_entropy_stats.csv
+Captures the information-theoretic measures:
+Token count, vocabulary size, number of bigrams/trigrams
+Entropy (H1, H2, H3) for unigrams, bigrams, trigrams
+Redundancy (R1, R2, R3) for each
+
+*_bigram_followers.csv
+A table of words and their most common followers, along with frequency.
+Example: ("আমি", "যাই", 57) meaning "আমি" is most often followed by "যাই" 57 times.
+Main ambition of the code
+This script is not just counting words. It’s designed to quantify linguistic properties of a Bangla corpus at multiple levels:
+Orthographic (letters, grapheme clusters, conjunct depth).
+Lexical (word frequencies, consonant/vowel distribution).
+Statistical language properties (entropy & redundancy, n-gram richness).
+Collocational patterns (which words tend to follow which).
+
+In short: it’s a corpus analysis toolkit — the ambition is to measure how complex, diverse, and patterned a text corpus is,
+ and to export those measures into data files that can be compared across corpora.
+
+
+
+5.hapax_sub_lit_optimized.py:
+ A hapax legomenon is a word that appears only once within a specific, defined collection of texts.
+  It's a key concept for understanding vocabulary, authorship, and the challenges of translating and
+ interpreting ancient or historical writings.
+ You might think hapax legomena are extremely rare, but they're surprisingly common! 
+ This is explained by a linguistic principle called Zipf's Law, which states that a small number of words
+  are used very frequently, while a huge number of words are used very infrequently.
+  In large bodies of text, it's very common to find that 40% to 60% of all the unique words are
+   hapax legomena. 
+
+   The Python script hapax_sub_lit_fast.py is an efficient tool for analyzing a large text file (corpus). 
+   It investigates how two linguistic metrics—hapax legomena ratio and bigram diversity—behave as you analyze
+    larger and larger portions of the text. The core idea is to load the entire corpus into memory just once
+    , and then repeatedly take random subsamples to perform the calculations, which is much faster and more 
+    memory-efficient than previous methods.
+
+      text can have a high score in one and a low score in the other, or high/low scores in both. For example,
+       a text with a high hapax ratio and low bigram diversity might contain many unique words but use them within
+        a limited set of common phrases and sentence structures. Conversely, a text with a low hapax ratio and high
+         bigram diversity could use a smaller vocabulary but arrange those words in a wide variety of ways. Comparing
+          both metrics provides a more complete picture of a text's linguistic profile than either metric could on its own.
+
+
+
+6.sentence_similar.py:
+
+Levenshtein edit distance (a.k.a. full edit distance)
+This is a measure of how different two strings are, defined as the minimum number of single-character operations 
+required to change one string into the other.
+The allowed operations are:
+Insertion: 
+Deletion:
+Substitution:
+Hamming distance
+This is simpler but stricter. It only applies when the two strings are of equal length. It’s the number of positions 
+at which the characters are different.
+
+Overall summary of what's going in sentence:
+Turn a giant text file into a list of sentences.
+Randomly pick subsets (by fraction or by fixed size).
+Within each subset, find pairs of sentences that are almost the same length and differ by at most max_word_diff
+ words in the same positions.{Hamming distance for words}
+Save those “near-duplicate by substitution” pairs to CSV, and report timing.
+{For more and detailed overview see the roughbook}
+
+
+7.entropy_redundancy_fractioned_merge.py:
+This script is quantifying the “orderliness” of Bangla text corpora by:
+Calculating how uncertain (entropy) n-grams are.
+Calculating how much structure (redundancy) exists beyond pure randomness.
+Testing it as the dataset grows (fractions of another corpus added to a fixed base corpus).
+It’s basically a mini-Shannon experiment for natural language.
+
+
+
+8.interpreting_3gram_4gram_perplexity.py:
